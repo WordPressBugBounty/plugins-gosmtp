@@ -9,7 +9,7 @@
 if (!defined('ABSPATH')) exit;
 
 define('GOSMTP_BASE', plugin_basename(GOSMTP_FILE));
-define('GOSMTP_VERSION', '1.2.4');
+define('GOSMTP_VERSION', '1.2.5');
 define('GOSMTP_DIR', dirname(GOSMTP_FILE));
 define('GOSMTP_SLUG', 'gosmtp');
 define('GOSMTP_URL', plugins_url('', GOSMTP_FILE));
@@ -259,7 +259,7 @@ function gosmtp_admin_menu() {
 
 	global $wp_version;
 
-	$capability = 'activate_plugins';// TODO : Capability for accessing this page
+	$capability = 'manage_options';// TODO : Capability for accessing this page
 
 	// Add the menu page
 	add_menu_page(__('GoSMTP', 'gosmtp'), __('GoSMTP', 'gosmtp'), $capability, 'gosmtp', 'gosmtp_page_handler', 'dashicons-email-alt');

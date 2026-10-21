@@ -131,6 +131,10 @@ function gosmtp_page_footer($no_twitter = 0){
 // GoSMTP Setting page
 function gosmtp_settings_page(){
 
+	if(!current_user_can('manage_options')){
+		wp_die(esc_html__('You do not have permission to perform this action.', 'gosmtp'), '', array('response' => 403));
+	}
+
 	$action = gosmtp_optget('auth');
 	$state = gosmtp_optget('state');
 	$code = gosmtp_optget('code');
@@ -146,7 +150,8 @@ function gosmtp_settings_page(){
 			$uri.='&type=edit&&conn_id='.$resp[1].'#gosmtp-connections-settings';
 		}
 	
-		echo '<script>window.location.href="'.$uri.'";</script>';
+		// code/state/auth come from the URL, json-encode so they can never break out of the JS string.
+		echo '<script>window.location.href='.wp_json_encode($uri).';</script>';
 		return;
 	}
 	
@@ -201,7 +206,7 @@ function gosmtp_settings_page(){
 			}else{
 			
 				if(!empty($_REQUEST['conn_id'])){
-					$mailer_id = $_REQUEST['conn_id'];
+					$mailer_id = sanitize_key(wp_unslash($_REQUEST['conn_id'])); // IDs come from gosmtp_RandomId(), [0-9a-z]
 				}else{
 					$redirect = true;
 					$mailer_id = gosmtp_RandomId();
@@ -223,7 +228,7 @@ function gosmtp_settings_page(){
 			
 			if($redirect){
 				$uri = admin_url().'admin.php?page=gosmtp&type=edit&conn_id='.$mailer_id.'#gosmtp-connections-settings';
-				echo '<script>window.location.href="'.$uri.'";</script>';
+				echo '<script>window.location.href='.wp_json_encode($uri).';</script>';
 			}
 		}
 	}

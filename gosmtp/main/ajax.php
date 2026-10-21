@@ -121,7 +121,7 @@ function gosmtp_close_update_notice(){
 // Install (or activate) the official WordPress MCP Adapter plugin with one click.
 function gosmtp_install_mcp_adapter(){
 
-	if(!current_user_can('activate_plugins')){
+	if(!current_user_can('install_plugins')){
 		wp_send_json_error(__('You do not have permission to do that.', 'gosmtp'));
 	}
 
