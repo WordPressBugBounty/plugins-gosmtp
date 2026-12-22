@@ -9,7 +9,7 @@
 if (!defined('ABSPATH')) exit;
 
 define('GOSMTP_BASE', plugin_basename(GOSMTP_FILE));
-define('GOSMTP_VERSION', '1.2.5');
+define('GOSMTP_VERSION', '1.2.6');
 define('GOSMTP_DIR', dirname(GOSMTP_FILE));
 define('GOSMTP_SLUG', 'gosmtp');
 define('GOSMTP_URL', plugins_url('', GOSMTP_FILE));
@@ -280,6 +280,9 @@ function gosmtp_admin_menu() {
 		// Logs Page
 		add_submenu_page( 'gosmtp', __('Email Logs', 'gosmtp'), __('Email Logs', 'gosmtp'), $capability, 'gosmtp-logs', 'gosmtp_logs_handler');
 
+		// Debug Event
+		add_submenu_page( 'gosmtp', __('Debug Events', 'gosmtp'), __('Debug Events', 'gosmtp'), $capability, 'debug-events', 'gosmtp_debug_events_handler');
+
 		// Email reports
 		add_submenu_page( 'gosmtp', __('Email Reports', 'gosmtp'), __('Email Reports', 'gosmtp'), $capability, 'email_reports', 'gosmtp_email_reports_handler');
 
@@ -315,6 +318,12 @@ function gosmtp_ai_abilities(){
 
 function gosmtp_logs_handler(){
 	include_once GOSMTP_PRO_DIR .'/main/smtp-logs.php';
+}
+
+function gosmtp_debug_events_handler(){
+	if(class_exists('\GOSMTP\DebugEvents')){
+		\GOSMTP\DebugEvents::debug_events_tab();
+	}
 }
 
 function gosmtp_email_reports_handler(){
